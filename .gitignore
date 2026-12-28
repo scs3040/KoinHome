@@ -33,6 +33,11 @@ $RECYCLE.BIN/
 *.orig
 *.rej
 
+# Operation file
+__.*
+*.bat
+
+
 # Local backups
 index.html_old
 
