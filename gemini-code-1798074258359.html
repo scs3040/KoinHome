@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주식회사 코인 (KOIN CORPORATION) | Plant &amp; Engineering</title>
+  <style>
+    :root {
+      --navy: #162d47;
+      --navy-dark: #0c1929;
+      --steel: #4a5d73;
+      --accent: #1d6fd6;
+      --accent-warm: #c96a24;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1b2633;
+      --muted: #556578;
+      --line: #d5dfe9;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0c1929;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      color: #fff;
+      gap: 16px;
+    }
+    .brand strong { display: block; font-size: 1.12rem; letter-spacing: 0.03em; }
+    .brand span { display: block; font-size: 0.7rem; color: #a9c4e2; letter-spacing: 0.12em; }
+    nav { display: flex; gap: 24px; font-size: 0.92rem; color: #dce7f2; }
+    nav a:hover { color: #fff; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .lang-btn {
+      padding: 7px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: transparent;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-cta {
+      padding: 9px 15px;
+      border-radius: 6px;
+      background: var(--accent-warm);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #0c1929 0%, #162d47 65%, #234366 100%);
+      color: #fff;
+      padding: 96px 0 84px;
+    }
+    .hero .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: #cfe0f2;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+      line-height: 1.24;
+      margin-bottom: 16px;
+      max-width: 860px;
+    }
+    .hero p {
+      color: #d6e2ee;
+      font-size: 1.02rem;
+      max-width: 740px;
+      margin-bottom: 28px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-outline { border-color: rgba(255,255,255,0.38); color: #fff; background: transparent; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: -36px;
+      position: relative;
+      z-index: 10;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .kpi-card small { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-card strong { display: block; font-size: 1.15rem; color: var(--navy); margin-top: 4px; }
+
+    section { padding: 74px 0; }
+    .sec-head { margin-bottom: 30px; }
+    .sec-head .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-warm);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-head h2 { font-size: 1.8rem; color: var(--navy); }
+    .sec-head p { color: var(--muted); margin-top: 6px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px;
+    }
+    .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: start; }
+    .ceo-box { display: grid; grid-template-columns: 188px 1fr; gap: 22px; align-items: start; }
+    .ceo-photo-wrap { text-align: center; }
+    .ceo-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #eef2f6;
+      display: block;
+    }
+    .ceo-caption { margin-top: 8px; font-size: 0.84rem; color: var(--muted); }
+    .ceo-caption strong { display: block; color: var(--navy); font-size: 0.96rem; }
+    .greeting p { margin-bottom: 12px; color: #2a3746; }
+    .pillars { display: grid; gap: 14px; }
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent-warm);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .pillar h3 { font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
+    .pillar p { font-size: 0.9rem; color: var(--muted); }
+
+    .biz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .biz-num { font-size: 0.8rem; font-weight: 700; color: var(--accent-warm); margin-bottom: 6px; }
+    .card h3 { font-size: 1.12rem; color: var(--navy); margin-bottom: 10px; }
+    .card ul { padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    .card li { margin-bottom: 6px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--steel);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .exp-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .exp-thumb {
+      position: relative;
+      height: 170px;
+      background: linear-gradient(135deg, #162d47, #2f557c);
+      color: #e6eff8;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .exp-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .exp-thumb span {
+      position: relative;
+      z-index: 2;
+      background: rgba(12, 25, 41, 0.76);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .exp-body { padding: 16px; font-size: 0.88rem; }
+    .exp-body h4 { font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+    .exp-meta { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+
+    /* Certificates Gallery (600 x 800 ratio) */
+    .cert-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .cert-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 600 / 800;
+      background: #e9eff5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--steel);
+      font-size: 0.82rem;
+      font-weight: 700;
+      overflow: hidden;
+    }
+    .cert-thumb img {
+      width: 1
