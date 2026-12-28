@@ -1,0 +1,53 @@
+@'
+# KoinHome website - Git ignore rules
+
+# Secrets and local environment settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Editor / IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Temporary files and logs
+*.tmp
+*.temp
+*.log
+*.bak
+*.orig
+*.rej
+
+# Local backups
+index.html_old
+
+# Dependencies / generated outputs
+node_modules/
+dist/
+build/
+coverage/
+
+# Python local caches
+__pycache__/
+*.pyc
+.venv/
+
+# Keep website files:
+# index.html, CSS, JS, images, PDF, CSV
+# _image/, image/, _Doc/
+'@ | Set-Content -Path ".gitignore" -Encoding UTF8
